@@ -1,0 +1,169 @@
+﻿════════════════════════════════════════════════════════════════
+              PRE-FLIGHT CHECKLIST - BEFORE YOU RUN
+════════════════════════════════════════════════════════════════
+
+Print this checklist and use it before running the agents!
+
+════════════════════════════════════════════════════════════════
+✅ SYSTEM REQUIREMENTS CHECK
+════════════════════════════════════════════════════════════════
+
+Before starting, verify you have:
+
+□ Python 3.8 or higher installed
+  How to check: Open PowerShell, type: python --version
+  Expected: Python 3.x.x (3.8 or higher)
+
+□ Ollama installed
+  How to check: Open PowerShell, type: ollama version
+  Expected: Version number (e.g., 0.1.0)
+
+□ Qwen model available
+  How to check: Open PowerShell, type: ollama list
+  Expected: qwen2 in the list
+
+□ Project folder exists and has files
+  Location: C:\Learning\Step1\Agents-Example\local-ai-agent
+  How to check: Open folder, should see: main.py, agents/, config/
+
+════════════════════════════════════════════════════════════════
+✅ BEFORE RUNNING
+════════════════════════════════════════════════════════════════
+
+□ Read START_HERE.txt (5 minutes)
+  Purpose: Understand the system and basic setup
+
+□ Read COPY_PASTE_COMMANDS.txt or EXACT_STEPS.txt
+  Purpose: Know exactly what commands to run
+
+□ Prepare your terminal windows
+  You need: 2 PowerShell windows
+  Window 1: For Ollama (keep running)
+  Window 2: For installing and running agents
+
+════════════════════════════════════════════════════════════════
+✅ STEP-BY-STEP STARTUP
+════════════════════════════════════════════════════════════════
+
+TERMINAL 1 - START OLLAMA
+══════════════════════════
+□ Open first PowerShell window
+□ Run: ollama serve
+□ Wait for: "Listening on 127.0.0.1:11434"
+□ Leave this window open during entire session
+
+TERMINAL 2 - INSTALL DEPENDENCIES
+══════════════════════════════════════
+□ Open second PowerShell window
+□ Navigate: cd C:\Learning\Step1\Agents-Example\local-ai-agent
+□ Create venv: python -m venv venv
+□ Activate: venv\Scripts\activate
+  (You should see (venv) in your prompt)
+□ Install: pip install -r requirements.txt
+□ Verify: pip list (should show ollama, requests, etc.)
+
+TERMINAL 2 - RUN AGENTS
+═════════════════════════
+□ Make sure venv is activated (you see (venv) in prompt)
+□ Run: python main.py
+□ You should see menu with agent options
+□ Type: 1, 2, or 3 to select agent
+□ Type your question
+□ Wait 10-30 seconds for response
+
+════════════════════════════════════════════════════════════════
+✅ DURING AGENT INTERACTION
+════════════════════════════════════════════════════════════════
+
+For each question you ask:
+
+□ Type your question clearly
+□ Press Enter
+□ Wait 10-30 seconds
+□ Agent will show thinking process
+□ Agent will display response
+
+If something goes wrong:
+□ Type: exit (to exit gracefully)
+□ Check: RUN_GUIDE.txt for troubleshooting
+□ Make sure: Ollama is still running in Terminal 1
+
+════════════════════════════════════════════════════════════════
+✅ SAMPLE TEST QUERIES
+════════════════════════════════════════════════════════════════
+
+Try these to verify agents work:
+
+GitHub Agent:
+□ "Find Python repositories"
+□ "Tell me about Linus Torvalds"
+
+Learning Agent:
+□ "Explain variables for beginners"
+□ "Find resources for learning Python"
+
+YouTube Agent:
+□ "Search for Python tutorials"
+□ "Tell me about Traversy Media"
+
+════════════════════════════════════════════════════════════════
+✅ TROUBLESHOOTING CHECKLIST
+════════════════════════════════════════════════════════════════
+
+If Ollama won't start:
+□ Verify: Ollama is installed (ollama version)
+□ Verify: Port 11434 is not blocked
+□ Try: Restart Ollama
+
+If dependencies won't install:
+□ Verify: You're in virtual environment ((venv) in prompt)
+□ Verify: Internet connection is working
+□ Try: pip install -r requirements.txt --force-reinstall
+
+If agents run but don't respond:
+□ Verify: Ollama is still running in Terminal 1
+□ Wait: Agents can take 10-30 seconds (CPU processing)
+□ Check: Try a simpler question first
+
+If you get import errors:
+□ Make sure: venv is activated
+□ Make sure: pip install -r requirements.txt completed
+□ Try: restart the venv
+
+════════════════════════════════════════════════════════════════
+✅ AFTER TESTING
+════════════════════════════════════════════════════════════════
+
+Things you can do:
+
+□ Modify agent behavior: Edit prompts.py files
+□ Add new tools: Add functions to tools.py
+□ Create new agents: Copy agent folder and modify
+□ Add real API keys: Edit .env file
+□ Check logs: Look in logs/ directory
+
+════════════════════════════════════════════════════════════════
+✅ SHUTDOWN PROCEDURE
+════════════════════════════════════════════════════════════════
+
+When done using agents:
+
+Terminal 2:
+□ Type: exit (to exit menu)
+□ Or: Ctrl+C (to force stop)
+
+Terminal 1:
+□ Ctrl+C (to stop Ollama)
+
+Deactivate venv:
+□ Type: deactivate
+
+════════════════════════════════════════════════════════════════
+              READY? START WITH STEP 1!
+════════════════════════════════════════════════════════════════
+
+✓ Open START_HERE.txt
+✓ Follow the 3-step guide
+✓ Run the agents!
+
+════════════════════════════════════════════════════════════════

@@ -1,0 +1,62 @@
+﻿# QUICK START - Run These Commands Step by Step
+
+## Step 1: Navigate to Project Directory
+cd C:\Learning\Step1\Agents-Example\local-ai-agent
+
+## Step 2: Create Virtual Environment (Optional but Recommended)
+python -m venv venv
+venv\Scripts\activate
+
+## Step 3: Install Dependencies
+pip install -r requirements.txt
+
+## Step 4: Verify Ollama is Running
+# Open a new PowerShell window and run:
+ollama serve
+
+# In another terminal, check:
+ollama ps
+
+## Step 5: Run the Main Interface
+python main.py
+
+## Alternative: Run Individual Agents
+
+### Run GitHub Agent
+cd agents/github_agent
+python agent.py
+
+### Run Learning Agent
+cd agents/learning_agent
+python agent.py
+
+### Run YouTube Agent
+cd agents/youtube_agent
+python agent.py
+
+## Example Conversations
+
+### GitHub Agent Example
+You: Find me popular machine learning repositories
+GitHub Agent: [Uses search_repositories tool]
+
+You: Who is Linus Torvalds?
+GitHub Agent: [Uses get_user_info tool]
+
+### Learning Agent Example
+You: Explain variables for beginners
+Learning Agent: [Uses explain_concept tool]
+
+You: I want to learn Python
+Learning Agent: [Uses get_learning_resources tool]
+
+### YouTube Agent Example
+You: Search for Python tutorials
+YouTube Agent: [Uses search_videos tool]
+
+You: Tell me about Traversy Media
+YouTube Agent: [Uses get_channel_info tool]
+
+## Keyboard Shortcuts
+- Type "exit", "quit", or "back" to return to menu or exit an agent
+- Ctrl+C to stop an agent

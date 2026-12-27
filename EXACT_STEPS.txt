@@ -1,0 +1,239 @@
+﻿════════════════════════════════════════════════════════════════
+              EXACT STEPS TO RUN YOUR AI AGENTS
+════════════════════════════════════════════════════════════════
+
+ASSUMPTIONS:
+✓ You have Python 3.8+ installed
+✓ You have Ollama installed
+✓ You have qwen2:4b model (or similar)
+✓ Project is at: C:\Learning\Step1\Agents-Example\local-ai-agent
+
+════════════════════════════════════════════════════════════════
+STEP 1: VERIFY OLLAMA AND MODEL
+════════════════════════════════════════════════════════════════
+
+Action 1.1: Open PowerShell
+- Press: Windows Key + R
+- Type: powershell
+- Press: Enter
+
+Action 1.2: Check Ollama Version
+Type: ollama version
+You should see version information
+
+Action 1.3: Check Available Models
+Type: ollama list
+You should see: qwen2    4.4b (or similar)
+
+Action 1.4: Start Ollama Server
+Type: ollama serve
+You should see: "Listening on 127.0.0.1:11434"
+
+**IMPORTANT: Keep this window open!**
+Ollama must be running in the background
+
+════════════════════════════════════════════════════════════════
+STEP 2: INSTALL DEPENDENCIES
+════════════════════════════════════════════════════════════════
+
+Action 2.1: Open NEW PowerShell Window
+- Do NOT close the first window with ollama serve
+- Press: Windows Key + R
+- Type: powershell
+- Press: Enter
+
+Action 2.2: Navigate to Project Directory
+Type: cd C:\Learning\Step1\Agents-Example\local-ai-agent
+Press: Enter
+
+Action 2.3: Create Virtual Environment
+Type: python -m venv venv
+Press: Enter
+Wait for it to complete (usually 1-2 minutes)
+
+Action 2.4: Activate Virtual Environment
+Type: venv\Scripts\activate
+Press: Enter
+You should see: (venv) at the beginning of your prompt
+
+Action 2.5: Install Requirements
+Type: pip install -r requirements.txt
+Press: Enter
+Wait for all packages to install (2-5 minutes)
+You should see: Successfully installed...
+
+Action 2.6: Verify Installation
+Type: pip list
+Press: Enter
+You should see:
+  - ollama
+  - requests
+  - pydantic
+  - python-dotenv
+
+════════════════════════════════════════════════════════════════
+STEP 3: RUN THE AGENT SYSTEM
+════════════════════════════════════════════════════════════════
+
+Action 3.1: Run Main Interface
+Type: python main.py
+Press: Enter
+
+Action 3.2: Select an Agent
+You should see menu:
+════════════════════════════════════════════
+Local AI Agent Manager
+════════════════════════════════════════════
+1. GitHub Agent - Find repositories...
+2. Learning Agent - Learn programming...
+3. YouTube Agent - Find videos...
+4. Exit
+
+Type: 1 (or 2 or 3)
+Press: Enter
+
+Action 3.3: Interact with Agent
+You will see: "You: "
+
+Type your question, for example:
+"Find me Python repositories"
+"Explain variables for beginners"
+"Search for Python tutorials"
+Press: Enter
+
+Action 3.4: Wait for Response
+The agent will process your request
+This may take 10-30 seconds
+You will see the agent thinking and using tools
+
+Action 3.5: See Agent Response
+You will see: "Agent Name: [response]"
+
+Action 3.6: Continue or Exit
+To ask another question:
+Type your next question
+Press: Enter
+
+To return to menu:
+Type: back
+Press: Enter
+
+To exit completely:
+Type: exit
+Press: Enter
+
+════════════════════════════════════════════════════════════════
+QUICK COMMANDS REFERENCE
+════════════════════════════════════════════════════════════════
+
+PROJECT DIRECTORY:
+cd C:\Learning\Step1\Agents-Example\local-ai-agent
+
+START OLLAMA:
+ollama serve
+
+ACTIVATE VIRTUAL ENV:
+venv\Scripts\activate
+
+INSTALL DEPENDENCIES:
+pip install -r requirements.txt
+
+RUN MAIN SYSTEM:
+python main.py
+
+RUN GITHUB AGENT DIRECTLY:
+python agents/github_agent/agent.py
+
+RUN LEARNING AGENT DIRECTLY:
+python agents/learning_agent/agent.py
+
+RUN YOUTUBE AGENT DIRECTLY:
+python agents/youtube_agent/agent.py
+
+════════════════════════════════════════════════════════════════
+WHAT TO EXPECT
+════════════════════════════════════════════════════════════════
+
+First Time Run:
+- Qwen model will initialize (takes 10-20 seconds)
+- May see a lot of debug output
+- This is normal
+
+Agent Response Times:
+- First question: 15-30 seconds
+- Follow-up questions: 10-20 seconds
+- Depends on your CPU
+
+Agent Behavior:
+- Agent decides which tool to use
+- Agent explains what it's doing
+- Agent provides final response
+- Agent maintains conversation history
+
+════════════════════════════════════════════════════════════════
+SAMPLE CONVERSATIONS
+════════════════════════════════════════════════════════════════
+
+GITHUB AGENT EXAMPLE:
+You: Find me trending Python projects
+GitHub Agent: [Uses search_repositories tool]
+You: Tell me about Guido van Rossum
+GitHub Agent: [Uses get_user_info tool]
+
+LEARNING AGENT EXAMPLE:
+You: What are functions in programming?
+Learning Agent: [Uses explain_concept tool]
+You: Can you give me a quiz question?
+Learning Agent: [Uses generate_quiz_question tool]
+
+YOUTUBE AGENT EXAMPLE:
+You: Search for machine learning videos
+YouTube Agent: [Uses search_videos tool]
+You: Tell me about Corey Schafer's channel
+YouTube Agent: [Uses get_channel_info tool]
+
+════════════════════════════════════════════════════════════════
+IF SOMETHING GOES WRONG
+════════════════════════════════════════════════════════════════
+
+Error: "Connection refused"
+→ Verify Ollama is running: ollama serve
+→ Check OLLAMA_HOST in config/settings.py
+
+Error: "Module not found: ollama"
+→ Run: pip install ollama==0.1.32
+
+Error: "Model not found"
+→ Download model: ollama pull qwen2:4b
+
+Error: "Can't activate venv"
+→ Make sure you're in the project directory
+→ Run: venv\Scripts\activate
+
+Agent Doesn't Respond:
+→ Wait longer (10-30 seconds is normal)
+→ Check if Ollama is still running in first window
+→ Try a simpler question
+
+════════════════════════════════════════════════════════════════
+NEXT STEPS AFTER SETUP
+════════════════════════════════════════════════════════════════
+
+1. Test each agent individually
+2. Try different types of queries
+3. Modify tools.py to add your own functions
+4. Create new agents following the pattern
+5. Add real API keys for GitHub/YouTube
+6. Customize system prompts in prompts.py
+
+════════════════════════════════════════════════════════════════
+YOU'RE ALL SET!
+════════════════════════════════════════════════════════════════
+
+You now have:
+✓ 3 Working AI Agents
+✓ Local Ollama Integration
+✓ Tool Calling Capabilities
+✓ Extensible Architecture
+
+Enjoy your local AI agents!

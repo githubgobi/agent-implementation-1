@@ -1,0 +1,301 @@
+﻿# =====================================================
+# COMPLETE MANUAL SETUP AND RUN GUIDE
+# Local AI Agents with Ollama and Qwen Model
+# =====================================================
+
+## STEP 1: VERIFY YOUR SYSTEM SETUP
+
+1. Check Python Installation:
+   Open PowerShell and run:
+   `
+   python --version
+   `
+   You should see Python 3.8 or higher
+
+2. Check Ollama Installation:
+   `
+   ollama version
+   `
+
+3. Verify Qwen Model:
+   `
+   ollama list
+   `
+   You should see: qwen2:4b (or similar)
+
+4. Test Ollama Connection:
+   Open a NEW PowerShell window and run:
+   `
+   ollama serve
+   `
+   Leave this window open (keep Ollama running in background)
+
+
+## STEP 2: PREPARE THE PROJECT
+
+1. Navigate to Project Directory:
+   `
+   cd C:\Learning\Step1\Agents-Example\local-ai-agent
+   `
+
+2. List the files to verify setup:
+   `
+   dir
+   `
+   You should see:
+   - main.py
+   - requirements.txt
+   - SETUP_GUIDE.md
+   - agents/ folder
+   - config/ folder
+   - logs/ folder
+   - memory/ folder
+
+
+## STEP 3: INSTALL DEPENDENCIES
+
+1. Create Virtual Environment (Recommended):
+   `
+   python -m venv venv
+   `
+
+2. Activate Virtual Environment:
+   `
+   venv\Scripts\activate
+   `
+
+3. Install Required Packages:
+   `
+   pip install -r requirements.txt
+   `
+
+   This installs:
+   - ollama==0.1.32
+   - requests==2.31.0
+   - python-dotenv==1.0.0
+   - pydantic==2.5.0
+
+4. Verify Installation:
+   `
+   pip list
+   `
+   Make sure all packages are listed
+
+
+## STEP 4: CONFIGURE ENVIRONMENT (Optional)
+
+1. Copy the example env file:
+   `
+   copy .env.example .env
+   `
+
+2. Edit .env if needed (usually defaults are fine):
+   - OLLAMA_HOST=http://localhost:11434
+   - OLLAMA_MODEL=qwen2:4b
+
+
+## STEP 5: TEST INDIVIDUAL AGENTS
+
+Before running the full system, test each agent:
+
+### Test GitHub Agent:
+`
+cd agents\github_agent
+python agent.py
+`
+
+Then try these commands:
+- "Find Python repositories"
+- "Tell me about Linus Torvalds"
+- Exit: Type "exit" and press Enter
+
+
+### Test Learning Agent:
+`
+cd ..\learning_agent
+python agent.py
+`
+
+Try these commands:
+- "Explain variables for beginners"
+- "Find resources for Python"
+- Exit: Type "exit" and press Enter
+
+
+### Test YouTube Agent:
+`
+cd ..\youtube_agent
+python agent.py
+`
+
+Try these commands:
+- "Search for Python tutorials"
+- "Tell me about Traversy Media"
+- Exit: Type "exit" and press Enter
+
+
+## STEP 6: RUN THE COMPLETE SYSTEM
+
+Navigate back to the root directory:
+`
+cd C:\Learning\Step1\Agents-Example\local-ai-agent
+`
+
+Run the main interface:
+`
+python main.py
+`
+
+You should see a menu:
+`
+============================================================
+Local AI Agent Manager
+============================================================
+1. GitHub Agent - Find repositories and explore developers
+2. Learning Agent - Learn programming concepts
+3. YouTube Agent - Find videos and channels
+4. Exit
+============================================================
+Select an agent (1-4): 
+`
+
+Select an agent by typing 1, 2, or 3
+Type your question
+Wait for the agent to respond
+Type "exit" or "back" to return to menu
+
+
+## TROUBLESHOOTING
+
+### Problem: "ModuleNotFoundError: No module named 'ollama'"
+Solution:
+`
+pip install ollama==0.1.32
+`
+
+### Problem: "Connection refused" error
+Solution:
+1. Make sure Ollama is running:
+   Open NEW PowerShell window:
+   `
+   ollama serve
+   `
+2. Verify Qwen model exists:
+   `
+   ollama list
+   `
+3. If model missing, download it:
+   `
+   ollama pull qwen2:4b
+   `
+
+### Problem: "Host not found" or timeout
+Solution:
+1. Check OLLAMA_HOST in config/settings.py
+2. Default should be: http://localhost:11434
+3. Try accessing in browser:
+   http://localhost:11434/api/tags
+
+### Problem: Agent responds slowly
+Solution:
+- This is normal for local models
+- Qwen 4b model runs entirely on your CPU
+- Wait 10-30 seconds per response
+- Use a larger model if you have VRAM (ollama pull qwen2:7b)
+
+### Problem: Keyboard interrupt or agent freezes
+Solution:
+- Press Ctrl+C to stop
+- Type "exit" to gracefully exit
+- Restart the agent
+
+
+## FILE STRUCTURE EXPLANATION
+
+agents/agent.py
+- Base agent class with tool calling capability
+- Handles Ollama connection and conversation history
+- Used by all three specialized agents
+
+agents/github_agent/
+- agent.py: Main GitHub agent
+- tools.py: Functions to search repos, get user info
+- prompts.py: System prompts for GitHub agent
+
+agents/learning_agent/
+- agent.py: Main learning agent
+- tools.py: Functions to explain concepts, find resources
+- prompts.py: System prompts for learning agent
+
+agents/youtube_agent/
+- agent.py: Main YouTube agent
+- tools.py: Functions to search videos, get channel info
+- prompts.py: System prompts for YouTube agent
+
+config/settings.py
+- Configuration for Ollama connection
+- Path settings for logs and memory
+
+main.py
+- Entry point with interactive menu
+- Routes user to selected agent
+
+
+## FEATURES OF EACH AGENT
+
+GITHUB AGENT:
+- search_repositories(query, language) - Search GitHub repos
+- get_user_info(username) - Get user profile info
+- get_trending_repositories(language, since) - Find trending projects
+
+LEARNING AGENT:
+- explain_concept(topic, difficulty) - Explain programming concepts
+- get_learning_resources(topic, resource_type) - Find tutorials
+- generate_quiz_question(topic, difficulty) - Test your knowledge
+
+YOUTUBE AGENT:
+- search_videos(query, category) - Search YouTube videos
+- get_channel_info(channel_name) - Get channel information
+- get_trending_videos(category) - Find trending content
+
+
+## KEYBOARD COMMANDS
+
+Inside any agent:
+- Type your question and press Enter
+- Press Ctrl+C to force stop
+- Type "exit", "quit", or "back" to exit gracefully
+- Press Up Arrow to repeat last command (in some terminals)
+
+
+## NEXT STEPS
+
+1. Experiment with different queries for each agent
+2. Modify the tools in tools.py to add your own functions
+3. Customize the system prompts in prompts.py
+4. Create new agents following the same pattern
+5. Connect real API keys (GitHub, YouTube) for live data
+
+
+## TIPS FOR BEST RESULTS
+
+- Use clear, specific questions
+- Wait for the agent to complete (may take 10-30 seconds)
+- If you want faster responses, use a smaller model
+- Read the logs directory for debugging information
+- System has memory per session (not persistent yet)
+
+
+## SUPPORT & DEBUGGING
+
+If you encounter issues:
+1. Check logs/ directory for error messages
+2. Verify Ollama is still running in background
+3. Make sure you're using the right model (qwen2:4b)
+4. Try a simple question first to verify agent works
+5. Check that OLLAMA_HOST is correct (usually localhost:11434)
+
+
+## ENJOY YOUR LOCAL AI AGENTS!
+You now have a complete system running 3 different AI agents locally.
+No internet needed for the agent logic - only for real API calls.

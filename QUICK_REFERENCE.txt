@@ -1,0 +1,108 @@
+﻿╔════════════════════════════════════════════════════════════════╗
+║           LOCAL AI AGENTS - QUICK REFERENCE CARD              ║
+╚════════════════════════════════════════════════════════════════╝
+
+┌─ PREREQUISITES ─────────────────────────────────────────────┐
+│ ✓ Python 3.8+ installed                                     │
+│ ✓ Ollama installed and running                              │
+│ ✓ Qwen2:4b model available (ollama list)                    │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 1: START OLLAMA ──────────────────────────────────────┐
+│ Open PowerShell window and run:                             │
+│ $ ollama serve                                              │
+│                                                             │
+│ Keep this window open!                                      │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 2: OPEN NEW POWERSHELL WINDOW ────────────────────────┐
+│ $ cd C:\Learning\Step1\Agents-Example\local-ai-agent       │
+│ $ python -m venv venv                                       │
+│ $ venv\Scripts\activate                                     │
+│ $ pip install -r requirements.txt                           │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 3: RUN AGENTS ────────────────────────────────────────┐
+│                                                             │
+│ OPTION A - Run All (Recommended):                           │
+│ $ python main.py                                            │
+│                                                             │
+│ OPTION B - Run Individual:                                  │
+│ $ python agents/github_agent/agent.py                       │
+│ $ python agents/learning_agent/agent.py                     │
+│ $ python agents/youtube_agent/agent.py                      │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ AGENT EXAMPLES ────────────────────────────────────────────┐
+│                                                             │
+│ GITHUB AGENT:                                               │
+│ • Find Python repositories                                  │
+│ • Tell me about Linus Torvalds                              │
+│ • What are trending JavaScript projects                     │
+│                                                             │
+│ LEARNING AGENT:                                             │
+│ • Explain variables for beginners                           │
+│ • Find resources for learning JavaScript                    │
+│ • Generate a quiz on functions                              │
+│                                                             │
+│ YOUTUBE AGENT:                                              │
+│ • Search for Python tutorials                               │
+│ • Tell me about Traversy Media channel                      │
+│ • What are trending programming videos                      │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ KEYBOARD COMMANDS ─────────────────────────────────────────┐
+│ Type your question and press Enter                          │
+│ Type "exit" or "back" to return/exit                        │
+│ Ctrl+C to force stop                                        │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ TROUBLESHOOTING ───────────────────────────────────────────┐
+│                                                             │
+│ Connection refused?                                         │
+│ → Make sure ollama serve is running                         │
+│                                                             │
+│ Module not found?                                           │
+│ → Run: pip install -r requirements.txt                      │
+│                                                             │
+│ Model not found?                                            │
+│ → Run: ollama pull qwen2:4b                                 │
+│                                                             │
+│ Slow responses?                                             │
+│ → Normal for local CPU inference                            │
+│ → Wait 10-30 seconds per response                           │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ PROJECT STRUCTURE ─────────────────────────────────────────┐
+│                                                             │
+│ local-ai-agent/                                             │
+│ ├── main.py ..................... Menu interface           │
+│ ├── requirements.txt ............ Dependencies             │
+│ ├── RUN_GUIDE.txt .............. This guide                │
+│ ├── SETUP_GUIDE.md ............. Detailed setup            │
+│ ├── config/settings.py ......... Configuration            │
+│ └── agents/                                                │
+│     ├── agent.py ............... Base agent class          │
+│     ├── github_agent/ .......... GitHub agent             │
+│     ├── learning_agent/ ........ Learning agent            │
+│     └── youtube_agent/ ......... YouTube agent             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ FEATURES ──────────────────────────────────────────────────┐
+│ • 3 Pre-built AI Agents                                     │
+│ • Tool Calling with Ollama                                  │
+│ • Conversation History                                      │
+│ • Local Execution (No Cloud)                                │
+│ • Extensible Architecture                                   │
+│ • GitHub API Integration                                    │
+│ • Learning Resources Database                               │
+│ • YouTube Search Capability                                 │
+└─────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════
+For detailed documentation, see RUN_GUIDE.txt or SETUP_GUIDE.md
+═══════════════════════════════════════════════════════════════

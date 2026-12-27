@@ -1,0 +1,93 @@
+﻿════════════════════════════════════════════════════════════════
+              COPY & PASTE READY COMMANDS
+════════════════════════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════
+PART 1: OPEN FIRST POWERSHELL WINDOW & VERIFY OLLAMA
+═══════════════════════════════════════════════════════════════
+
+# Check Ollama version
+ollama version
+
+# Check available models
+ollama list
+
+# START OLLAMA SERVER (Keep this window open!)
+ollama serve
+
+>>> Leave this window running. The terminal should show:
+>>> "Listening on 127.0.0.1:11434"
+
+═══════════════════════════════════════════════════════════════
+PART 2: OPEN SECOND POWERSHELL WINDOW & INSTALL
+═══════════════════════════════════════════════════════════════
+
+# Navigate to project directory
+cd C:\Learning\Step1\Agents-Example\local-ai-agent
+
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+venv\Scripts\activate
+
+# Install all dependencies
+pip install -r requirements.txt
+
+# Verify installation was successful
+pip list
+
+═══════════════════════════════════════════════════════════════
+PART 3: RUN THE AGENT SYSTEM
+═══════════════════════════════════════════════════════════════
+
+# Run main interface (menu system)
+python main.py
+
+# OR run individual agents directly:
+
+# Run GitHub agent
+python agents/github_agent/agent.py
+
+# Run Learning agent
+python agents/learning_agent/agent.py
+
+# Run YouTube agent
+python agents/youtube_agent/agent.py
+
+═══════════════════════════════════════════════════════════════
+IF YOU NEED TO TROUBLESHOOT
+═══════════════════════════════════════════════════════════════
+
+# Download/Pull Qwen model (if missing)
+ollama pull qwen2:4b
+
+# Check if model is running
+ollama ps
+
+# Reinstall just ollama package
+pip install ollama==0.1.32
+
+# Reinstall all packages
+pip install -r requirements.txt --force-reinstall
+
+# Check Python version
+python --version
+
+═══════════════════════════════════════════════════════════════
+SUMMARY: 3 COMMANDS TO RUN
+═══════════════════════════════════════════════════════════════
+
+TERMINAL 1 (Keep Running):
+  ollama serve
+
+TERMINAL 2 (Run Once):
+  cd C:\Learning\Step1\Agents-Example\local-ai-agent
+  python -m venv venv
+  venv\Scripts\activate
+  pip install -r requirements.txt
+
+TERMINAL 2 (Run to Start):
+  python main.py
+
+═══════════════════════════════════════════════════════════════
